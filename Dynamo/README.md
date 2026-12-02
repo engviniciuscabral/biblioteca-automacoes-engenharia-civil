@@ -13,6 +13,7 @@ Grafos Dynamo associados a fluxos de trabalho do AutoCAD Civil 3D.
 | [`Criar_Valetas_Eixo_Saia_3m_V48.dyn`](./Criar_Valetas_Eixo_Saia_3m_V48.dyn) | `Grafo Dynamo` | Análise de drenagem lateral e geração de valetas de corte/aterro, saídas, dissipadores e relatórios CSV. |
 | [`DUP_FAIXA.dyn`](./Faixa%20de%20Dominio/DUP_FAIXA.dyn) | `Grafo Dynamo` | COGO Points numerados (`Ponto N`) nos vértices dos alinhamentos da faixa de domínio, com labels perpendiculares. [Guia](./Faixa%20de%20Dominio/GUIA_DUP_FAIXA.md) |
 | [`QAFAIXA.dll`](./Faixa%20de%20Dominio/QAFAIXA.dll) | `NETLOAD` → `QAFAIXA` | Memorial descritivo do perímetro da faixa de domínio (RTF/.doc) a partir de vários alinhamentos. [Guia](./Faixa%20de%20Dominio/GUIA_QAFAIXA.md) |
+| [`Textos_BL.dyn`](./Textos_BL.dyn) | `Grafo Dynamo` — CSV e nome do Point Group | Criação de MTEXTs de bocas de lobo com dados da nota de serviço de drenagem e conferência de cotas dos COGO Points. |
 
 ## Documentação das rotinas
 
@@ -119,3 +120,28 @@ Grafos Dynamo associados a fluxos de trabalho do AutoCAD Civil 3D.
 ---
 
 > Documentação elaborada pela leitura dos arquivos do repositório. Compatibilidade e resultados devem ser validados na versão de software utilizada.
+
+---
+
+### 6. Textos_BL.dyn
+
+**Arquivo:** [`Textos_BL.dyn`](./Textos_BL.dyn)  
+**Comando / entrada:** grafo Dynamo com nó Python (IronPython 2), caminho do CSV e nome do Point Group.
+
+**Objetivo:** gerar textos de identificação de bocas de lobo (BL) no Civil 3D a partir da nota de serviço de drenagem de uma rede.
+
+**Funcionamento:** lê CSV separado por ponto e vírgula, identifica a rede e as linhas de BL, consulta os COGO Points do grupo informado e ordena os pontos por número. Associa cada ponto à linha correspondente pela ordem do CSV. Cria MTEXTs no Model Space com identificação da rede, BL, boca simples/dupla (pela presença de barra no código), CT, CFS, CC, altura H, comprimento L, declividade i, classe e diâmetro do tubo. Retorna relatório com prévia dos textos e avisos de divergência de quantidades ou cotas.
+
+**Entradas:** `IN[0]` — caminho do CSV da rede; `IN[1]` — nome exato do Point Group no Prospector. O CSV deve seguir a estrutura esperada: colunas B (BL), D (tipo), E (PV), F (CT), G (CFS), H (altura), I (CC), J (declividade), L (diâmetro em metros), M (classe) e N (comprimento). O identificador da rede é procurado na coluna A.
+
+**Como utilizar:** abra uma cópia do DWG no Civil 3D, carregue o grafo no Dynamo, substitua o caminho de exemplo do CSV e o nome do grupo pelos dados do projeto. Ajuste `CREATE_ENTITIES = False` no nó Python para conferir primeiro o relatório sem criar textos. Verifique a ordem dos pontos e das linhas, revise os avisos e só então habilite `CREATE_ENTITIES = True` e execute manualmente.
+
+**Parâmetros configuráveis:** `CT_TOLERANCE = 0.05` m; `TEXT_HEIGHT = 1.50` unidades do desenho; `LAYER_NAME = "NOTAS-BL"`; `OFFSET_X = -10.0`; `OFFSET_Y = 25.0`; `INCLUDE_BOCA_TAG = True`; `DIAMETRO_EM_MM = True`.
+
+**Requisitos e dependências:** Civil 3D com Dynamo, mecanismo IronPython 2 e bibliotecas .NET `AcMgd`, `AcDbMgd`, `AcCoreMgd` e `AeccDbMgd`. Requer COGO Points previamente criados e organizados no Point Group da rede e CSV no formato esperado.
+
+**Status:** arquivo original incluído; estrutura JSON e código inspecionados, sem teste de execução no Civil 3D.
+
+**Limitações e cuidados:** o arquivo vem com `CREATE_ENTITIES = True`; novas execuções podem duplicar MTEXTs. A associação é sequencial, não por identificador espacial ou código da BL. Divergências de cota acima de 0,05 m apenas geram avisos, sem impedir a criação; quando as quantidades diferem, somente os primeiros pares até a menor quantidade são processados. Confira as unidades, os deslocamentos dos textos e a correspondência de cada ponto antes de usar em produção. O grafo contém caminho relativo e nome de grupo de exemplo, que devem ser substituídos.
+
+[↑ Voltar ao índice](#índice-de-rotinas)
