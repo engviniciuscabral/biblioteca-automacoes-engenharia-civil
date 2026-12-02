@@ -1,0 +1,234 @@
+{
+  "Uuid": "56a2905d-817b-4f02-afb9-b288b43fdefe",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Textos_BL",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "2fd29f4df3cb43c5b21288fb435f8481",
+      "Name": "01 - Selecionar CSV da Rede",
+      "Type": "string",
+      "Value": "..\\..\\..\\..\\QA-214_2026 (Garavelo Sul_Hidro)\\5.2.P.DRE\\NS\\Auxiliares\\REDE DYN\\NS-QA-214_REDE 02_v-b_R00.CSV",
+      "Description": "Allows you to select a file on the system to get its filename"
+    },
+    {
+      "Id": "38ac66b28c8e4e26a4305bf38e1bc795",
+      "Name": "02 - Nome do Point Group da Rede",
+      "Type": "string",
+      "Value": "Elevações BL's Rede 02",
+      "Description": "Creates a string."
+    }
+  ],
+  "Outputs": [
+    {
+      "Id": "e28ce25eb2c649e9aeba1e0ae2e05a8b",
+      "Name": "04 - Watch (relatorio)",
+      "Type": "string",
+      "InitialValue": "Rede identificada no CSV: REDE 02\nCodificacao usada para ler o CSV: cp1252\nPontos no grupo 'Elevações BL's Rede 02': 32\nBL's encontradas no CSV: 32\nPares processados: 32\nMTEXTs criados: 32 (CREATE_ENTITIES=True)\n\n--- Pre-visualizacao dos textos ---\n[Ponto 24] -> REDE 02 | BL 01/02 | BOCA DUPLA | CT: 832.128 | CFS: 830.428 | CC: 829.714 | H: 1.700 m | L= 13 m | i= 5.3% | TUBO CA-2 | Ø=400 mm\n[Ponto 25] -> REDE 02 | BL 03/04 | BOCA DUPLA | CT: 832.121 | CFS: 830.421 | CC: 829.714 | H: 1.700 m | L= 13 m | i= 5.3% | TUBO CA-2 | Ø=400 mm\n[Ponto 26] -> REDE 02 | BL 05/06 | BOCA DUPLA | CT: 828.433 | CFS: 826.733 | CC: 826.298 | H: 1.700 m | L= 12 m | i= 3.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 27] -> REDE 02 | BL 07/08 | BOCA DUPLA | CT: 828.828 | CFS: 827.128 | CC: 826.298 | H: 1.700 m | L= 13 m | i= 6.6% | TUBO CA-2 | Ø=400 mm\n[Ponto 28] -> REDE 02 | BL 09/10 | BOCA DUPLA | CT: 828.763 | CFS: 827.063 | CC: 826.392 | H: 1.700 m | L= 30 m | i= 2.2% | TUBO CA-2 | Ø=400 mm\n[Ponto 29] -> REDE 02 | BL 11/12 | BOCA DUPLA | CT: 828.092 | CFS: 826.392 | CC: 826.296 | H: 1.700 m | L= 12 m | i= 0.8% | TUBO CA-2 | Ø=400 mm\n[Ponto 30] -> REDE 02 | BL 13/14 | BOCA DUPLA | CT: 824.882 | CFS: 823.182 | CC: 822.651 | H: 1.700 m | L= 13 m | i= 4.2% | TUBO CA-2 | Ø=400 mm\n[Ponto 31] -> REDE 02 | BL 15/16 | BOCA DUPLA | CT: 824.816 | CFS: 823.116 | CC: 822.646 | H: 1.700 m | L= 12 m | i= 3.8% | TUBO CA-2 | Ø=400 mm\n[Ponto 32] -> REDE 02 | BL 17/18 | BOCA DUPLA | CT: 824.29 | CFS: 822.59 | CC: 822.525 | H: 1.700 m | L= 13 m | i= 0.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 33] -> REDE 02 | BL 19/20 | BOCA DUPLA | CT: 820.336 | CFS: 818.636 | CC: 818.03 | H: 1.700 m | L= 13 m | i= 4.8% | TUBO CA-2 | Ø=400 mm\n[Ponto 34] -> REDE 02 | BL 21/22 | BOCA DUPLA | CT: 820.296 | CFS: 818.596 | CC: 818.031 | H: 1.700 m | L= 13 m | i= 4.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 35] -> REDE 02 | BL 23/24 | BOCA DUPLA | CT: 819.827 | CFS: 818.127 | CC: 818.027 | H: 1.700 m | L= 13 m | i= 0.8% | TUBO CA-2 | Ø=400 mm\n[Ponto 36] -> REDE 02 | BL 25/26 | BOCA DUPLA | CT: 815.302 | CFS: 813.602 | CC: 812.431 | H: 1.700 m | L= 14 m | i= 8.4% | TUBO CA-2 | Ø=400 mm\n[Ponto 37] -> REDE 02 | BL 27/28 | BOCA DUPLA | CT: 814.097 | CFS: 812.397 | CC: 812.339 | H: 1.700 m | L= 12 m | i= 0.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 38] -> REDE 02 | BL 29/30 | BOCA DUPLA | CT: 810.068 | CFS: 808.368 | CC: 807.778 | H: 1.700 m | L= 13 m | i= 4.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 39] -> REDE 02 | BL 31/32 | BOCA DUPLA | CT: 810.065 | CFS: 808.365 | CC: 807.777 | H: 1.700 m | L= 13 m | i= 4.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 40] -> REDE 02 | BL 33/34 | BOCA DUPLA | CT: 809.547 | CFS: 807.847 | CC: 807.783 | H: 1.700 m | L= 13 m | i= 0.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 41] -> REDE 02 | BL 35/36 | BOCA DUPLA | CT: 805.748 | CFS: 804.048 | CC: 803.473 | H: 1.700 m | L= 12 m | i= 4.7% | TUBO CA-2 | Ø=400 mm\n[Ponto 42] -> REDE 02 | BL 37/38 | BOCA DUPLA | CT: 805.742 | CFS: 804.042 | CC: 803.469 | H: 1.700 m | L= 12 m | i= 4.6% | TUBO CA-2 | Ø=400 mm\n[Ponto 43] -> REDE 02 | BL 39/40 | BOCA DUPLA | CT: 805.158 | CFS: 803.458 | CC: 803.384 | H: 1.700 m | L= 15 m | i= 0.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 44] -> REDE 02 | BL 41/42 | BOCA DUPLA | CT: 801.381 | CFS: 799.681 | CC: 798.961 | H: 1.700 m | L= 15 m | i= 4.7% | TUBO CA-2 | Ø=400 mm\n[Ponto 45] -> REDE 02 | BL 43/44 | BOCA DUPLA | CT: 801.378 | CFS: 799.678 | CC: 798.953 | H: 1.700 m | L= 15 m | i= 4.7% | TUBO CA-2 | Ø=400 mm\n[Ponto 46] -> REDE 02 | BL 45/46 | BOCA DUPLA | CT: 800.668 | CFS: 798.968 | CC: 798.89 | H: 1.700 m | L= 16 m | i= 0.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 47] -> REDE 02 | BL 47/48 | BOCA DUPLA | CT: 797.079 | CFS: 795.379 | CC: 794.713 | H: 1.700 m | L= 14 m | i= 4.6% | TUBO CA-2 | Ø=400 mm\n[Ponto 48] -> REDE 02 | BL 49/50 | BOCA DUPLA | CT: 797.078 | CFS: 795.378 | CC: 794.714 | H: 1.700 m | L= 14 m | i= 4.6% | TUBO CA-2 | Ø=400 mm\n[Ponto 49] -> REDE 02 | BL 51/52 | BOCA DUPLA | CT: 796.444 | CFS: 794.744 | CC: 794.683 | H: 1.700 m | L= 12 m | i= 0.5% | TUBO CA-2 | Ø=400 mm\n[Ponto 50] -> REDE 02 | BL 53/54 | BOCA DUPLA | CT: 792.955 | CFS: 791.255 | CC: 790.65 | H: 1.700 m | L= 13 m | i= 4.6% | TUBO CA-2 | Ø=400 mm\n[Ponto 51] -> REDE 02 | BL 55/56 | BOCA DUPLA | CT: 792.945 | CFS: 791.245 | CC: 790.645 | H: 1.700 m | L= 13 m | i= 4.6% | TUBO CA-2 | Ø=400 mm\n[Ponto 52] -> REDE 02 | BL 57/58 | BOCA DUPLA | CT: 792.444 | CFS: 790.744 | CC: 790.644 | H: 1.700 m | L= 13 m | i= 0.8% | TUBO CA-2 | Ø=400 mm\n[Ponto 53] -> REDE 02 | BL 59/60 | BOCA DUPLA | CT: 787.961 | CFS: 786.261 | CC: 785.52 | H: 1.700 m | L= 11 m | i= 6.7% | TUBO CA-2 | Ø=400 mm\n[Ponto 54] -> REDE 02 | BL 61/62 | BOCA DUPLA | CT: 787.953 | CFS: 786.253 | CC: 785.519 | H: 1.700 m | L= 11 m | i= 6.7% | TUBO CA-2 | Ø=400 mm\n[Ponto 55] -> REDE 02 | BL 63/64 | BOCA DUPLA | CT: 787.193 | CFS: 785.493 | CC: 785.435 | H: 1.700 m | L= 12 m | i= 0.5% | TUBO CA-2 | Ø=400 mm\n\n--- Avisos ---\nPonto 30 (cota 0.000) nao bate com o CT do BL 13/14 (CT=824.882) - diferenca de 824.882 m\nPonto 32 (cota 0.000) nao bate com o CT do BL 17/18 (CT=824.290) - diferenca de 824.290 m\nPonto 38 (cota 0.000) nao bate com o CT do BL 29/30 (CT=810.068) - diferenca de 810.068 m",
+      "Description": "Visualize the output of node."
+    }
+  ],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.Filename, CoreNodeModels",
+      "HintPath": "Q:\\QA-214_2026 (Garavelo Sul_Hidro)\\5.2.P.DRE\\NS\\Auxiliares\\REDE DYN\\NS-QA-214_REDE 02_v-b_R00.CSV",
+      "InputValue": "..\\..\\..\\..\\QA-214_2026 (Garavelo Sul_Hidro)\\5.2.P.DRE\\NS\\Auxiliares\\REDE DYN\\NS-QA-214_REDE 02_v-b_R00.CSV",
+      "NodeType": "ExtensionNode",
+      "Id": "2fd29f4df3cb43c5b21288fb435f8481",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "6f8e11275f8447bf8cc579a7b3611f5c",
+          "Name": "",
+          "Description": "Caminho do arquivo CSV",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows you to select a file on the system to get its filename"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Elevações BL's Rede 02",
+      "Id": "38ac66b28c8e4e26a4305bf38e1bc795",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a6894b3510344beeb2ca65517470e583",
+          "Name": "",
+          "Description": "Nome do Point Group",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "NodeType": "PythonScriptNode",
+      "Code": "# -*- coding: utf-8 -*-\n\"\"\"\nDynamo (IronPython2) - Civil 3D\nLe o CSV \"Nota de Servico de Drenagem\" de uma Rede e cria um MTEXT no\ndesenho, proximo a cada COGO Point, para cada Boca de Lobo (BL).\nAssocia pela ORDEM dos pontos do Point Group da Rede (com checagem de\ncota do ponto x CT do CSV).\n\nIN[0]  csvPath          -> caminho do arquivo CSV desta Rede\nIN[1]  pointGroupName   -> nome exato do Point Group no Prospector\n                           (ex: \"Elevacoes BL's Rede 01\")\n\nLayout do texto (igual ao modelo que voce mandou, decimal com ponto):\n    REDE 01\n    BL 01/02\n    CT: 828.437\n    CFS: 826.737\n    CC: 824.978\n    H: 1.700 m\n    L= 14 m\n    i= 12.9%\n    TUBO CA-2\n    Ø=400 mm\n\nATENCAO: CREATE_ENTITIES ja vem True (cria os MTEXTs de verdade).\nSe rodar o grafo de novo sobre a mesma Rede, ele vai duplicar os\ntextos - depois de criar, ou mude CREATE_ENTITIES para False, ou\ndesfaça (Ctrl+Z) antes de rodar de novo.\n\"\"\"\nimport clr\nimport re\nimport codecs\n\nclr.AddReference('AcMgd')\nclr.AddReference('AcDbMgd')\nclr.AddReference('AcCoreMgd')\nclr.AddReference('AeccDbMgd')\n\nfrom Autodesk.AutoCAD.ApplicationServices import Application\nfrom Autodesk.AutoCAD.DatabaseServices import (\n    OpenMode, BlockTableRecord, LayerTableRecord, MText\n)\nfrom Autodesk.AutoCAD.Geometry import Point3d\nfrom Autodesk.Civil.ApplicationServices import CivilDocument\n\n# ======================= CONFIGURACAO =======================\nCREATE_ENTITIES   = True        # True = cria os MTEXTs no desenho. Mude p/ False para so gerar o relatorio (dry-run).\nCT_TOLERANCE      = 0.05        # tolerancia (m) entre a cota do ponto e o CT do CSV antes de avisar\nTEXT_HEIGHT       = 1.50        # altura do texto (unidades do desenho) - ajuste para o tamanho dos outros textos do seu desenho\nLAYER_NAME        = \"NOTAS-BL\"\nOFFSET_X          = -10.0        # deslocamento do MTEXT em relacao ao ponto (X) - texto proximo ao ponto\nOFFSET_Y          = 25.00        # deslocamento do MTEXT em relacao ao ponto (Y)\nINCLUDE_BOCA_TAG  = True       # True inclui a linha \"BOCA DUPLA\" / \"BOCA SIMPLES\" (o modelo enviado nao tem essa linha)\nDIAMETRO_EM_MM    = True        # True = mostra o diametro em mm (ex: Ø=400 mm). False = mostra em m (ex: Ø=0.40 m)\n# ==============================================================\n\ncsvPath = IN[0]\npointGroupName = IN[1]\n\nreport_lines = []\nwarnings = []\n\n\ndef read_csv_lines(path):\n    for enc in ('utf-8-sig', 'cp1252', 'latin-1'):\n        try:\n            f = codecs.open(path, 'r', encoding=enc)\n            try:\n                return f.readlines(), enc\n            finally:\n                f.close()\n        except Exception:\n            continue\n    f = codecs.open(path, 'r')\n    try:\n        return f.readlines(), 'default'\n    finally:\n        f.close()\n\n\ndef parse_bl_rows(lines):\n    rede_label = None\n    rows = []\n    bl_pattern = re.compile(r'^\\d+(/\\d+)?$')\n    for raw in lines:\n        cols = raw.rstrip('\\n').rstrip('\\r').split(';')\n        if rede_label is None and len(cols) > 0 and 'REDE' in cols[0].upper():\n            parts = cols[0].split('-')\n            rede_label = parts[-1].strip() if len(parts) > 1 else cols[0].strip()\n        if len(cols) > 13 and bl_pattern.match(cols[1].strip()):\n            rows.append({\n                'bl': cols[1].strip(),\n                'tipo': cols[3].strip(),\n                'pv': cols[4].strip(),\n                'ct': cols[5].strip(),\n                'cfs': cols[6].strip(),\n                'h': cols[7].strip(),\n                'cc': cols[8].strip(),\n                'i': cols[9].strip(),\n                'd': cols[11].strip(),\n                'classe': cols[12].strip(),\n                'l': cols[13].strip(),\n            })\n    return rede_label, rows\n\n\ndef to_float_br(s):\n    try:\n        return float(s.replace(',', '.'))\n    except Exception:\n        return None\n\n\ndef pt_decimal(s):\n    \"\"\"Troca virgula por ponto, sem arredondar (mantem a precisao original do CSV).\"\"\"\n    return s.replace(',', '.')\n\n\nlines, used_encoding = read_csv_lines(csvPath)\nrede_label, bl_rows = parse_bl_rows(lines)\nif not rede_label:\n    rede_label = \"REDE ?\"\n\n# ---------- Civil 3D: le os pontos do Point Group ----------\ndoc = Application.DocumentManager.MdiActiveDocument\ndb = doc.Database\ncivilDoc = CivilDocument.GetCivilDocument(db)\n\npg = None\nfor pgId in civilDoc.PointGroups:\n    obj_pg = pgId.GetObject(OpenMode.ForRead)\n    if obj_pg.Name.strip().lower() == pointGroupName.strip().lower():\n        pg = obj_pg\n        break\n\npoints_data = []\nif pg is None:\n    warnings.append(\"Point Group '%s' nao encontrado no desenho.\" % pointGroupName)\nelse:\n    cogo_ids = []\n    try:\n        cogo_ids = list(pg.GetPoints())\n    except Exception:\n        try:\n            nums = sorted(list(pg.GetPointNumbers()))\n            cogo_ids = [civilDoc.CogoPoints.GetPointByPointNumber(n) for n in nums]\n        except Exception as ex2:\n            warnings.append(\"Nao foi possivel ler os pontos do grupo '%s': %s\" % (pointGroupName, str(ex2)))\n\n    temp = []\n    for oid in cogo_ids:\n        cp = oid.GetObject(OpenMode.ForRead)\n        temp.append({'number': cp.PointNumber, 'elevation': cp.Elevation, 'location': cp.Location})\n    points_data = sorted(temp, key=lambda d: d['number'])\n\n# ---------- Associa ponto <-> linha do CSV pela ORDEM ----------\npairs = []\ncount = min(len(points_data), len(bl_rows))\nif len(points_data) != len(bl_rows):\n    warnings.append(\n        \"Quantidade de pontos (%d) diferente da quantidade de BL's no CSV (%d). \"\n        \"Processando apenas os %d primeiros pares.\" % (len(points_data), len(bl_rows), count)\n    )\n\nfor i in range(count):\n    pt = points_data[i]\n    row = bl_rows[i]\n    ct_val = to_float_br(row['ct'])\n    if ct_val is not None and abs(pt['elevation'] - ct_val) > CT_TOLERANCE:\n        warnings.append(\n            \"Ponto %s (cota %.3f) nao bate com o CT do BL %s (CT=%.3f) - diferenca de %.3f m\" %\n            (pt['number'], pt['elevation'], row['bl'], ct_val, abs(pt['elevation'] - ct_val))\n        )\n    pairs.append((pt, row))\n\n\ndef build_text(row):\n    lines_txt = [rede_label, \"BL %s\" % row['bl']]\n    if INCLUDE_BOCA_TAG:\n        lines_txt.append(\"BOCA DUPLA\" if '/' in row['bl'] else \"BOCA SIMPLES\")\n    lines_txt.append(\"CT: %s\" % pt_decimal(row['ct']))\n    lines_txt.append(\"CFS: %s\" % pt_decimal(row['cfs']))\n    lines_txt.append(\"CC: %s\" % pt_decimal(row['cc']))\n    h_val = to_float_br(row['h'])\n    lines_txt.append(\"H: %s m\" % ((\"%.3f\" % h_val) if h_val is not None else pt_decimal(row['h'])))\n    lines_txt.append(\"L= %s m\" % row['l'])\n    lines_txt.append(\"i= %s%%\" % pt_decimal(row['i']))\n    lines_txt.append(\"TUBO %s\" % row['classe'])\n    d_val = to_float_br(row['d'])\n    if d_val is not None and DIAMETRO_EM_MM:\n        lines_txt.append(u\"Ø=%d mm\" % round(d_val * 1000))\n    elif d_val is not None:\n        lines_txt.append(u\"Ø=%.2f m\" % d_val)\n    else:\n        lines_txt.append(u\"Ø=%s\" % pt_decimal(row['d']))\n    return \"\\n\".join(lines_txt)\n\n\ncreated = 0\nif CREATE_ENTITIES and pairs:\n    tr = db.TransactionManager.StartTransaction()\n    try:\n        bt = tr.GetObject(db.BlockTableId, OpenMode.ForRead)\n        btr = tr.GetObject(bt[BlockTableRecord.ModelSpace], OpenMode.ForWrite)\n\n        lt = tr.GetObject(db.LayerTableId, OpenMode.ForRead)\n        if not lt.Has(LAYER_NAME):\n            lt.UpgradeOpen()\n            ltr = LayerTableRecord()\n            ltr.Name = LAYER_NAME\n            lt.Add(ltr)\n            tr.AddNewlyCreatedDBObject(ltr, True)\n\n        for pt, row in pairs:\n            loc = pt['location']\n            txt = build_text(row)\n            mtext = MText()\n            mtext.Contents = txt\n            mtext.Location = Point3d(loc.X + OFFSET_X, loc.Y + OFFSET_Y, loc.Z)\n            mtext.TextHeight = TEXT_HEIGHT\n            mtext.Layer = LAYER_NAME\n            btr.AppendEntity(mtext)\n            tr.AddNewlyCreatedDBObject(mtext, True)\n            created += 1\n        tr.Commit()\n    except Exception as ex:\n        tr.Abort()\n        warnings.append(\"Erro ao criar MTEXTs: %s\" % str(ex))\n    finally:\n        tr.Dispose()\n\n# ---------- Relatorio ----------\nreport_lines.append(\"Rede identificada no CSV: %s\" % rede_label)\nreport_lines.append(\"Codificacao usada para ler o CSV: %s\" % used_encoding)\nreport_lines.append(\"Pontos no grupo '%s': %d\" % (pointGroupName, len(points_data)))\nreport_lines.append(\"BL's encontradas no CSV: %d\" % len(bl_rows))\nreport_lines.append(\"Pares processados: %d\" % count)\nreport_lines.append(\"MTEXTs criados: %d (CREATE_ENTITIES=%s)\" % (created, CREATE_ENTITIES))\nreport_lines.append(\"\")\nreport_lines.append(\"--- Pre-visualizacao dos textos ---\")\nfor pt, row in pairs:\n    report_lines.append(\"[Ponto %s] -> %s\" % (pt['number'], build_text(row).replace(\"\\n\", \" | \")))\nif warnings:\n    report_lines.append(\"\")\n    report_lines.append(\"--- Avisos ---\")\n    report_lines.extend(warnings)\n\nOUT = \"\\n\".join(report_lines)\n",
+      "VariableInputPorts": true,
+      "Id": "5e2cfe4512b74fa6a4be38e6a5dfa01d",
+      "Inputs": [
+        {
+          "Id": "ca30602a5dae493e893f1149f6da1a21",
+          "Name": "IN[0]",
+          "Description": "csvPath",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f686cb00068b4feda198620001e92c31",
+          "Name": "IN[1]",
+          "Description": "pointGroupName",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "6b72ff23753845bebda6c1753e286358",
+          "Name": "OUT",
+          "Description": "Relatorio / textos gerados",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded IronPython script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "NodeType": "ExtensionNode",
+      "Id": "e28ce25eb2c649e9aeba1e0ae2e05a8b",
+      "Inputs": [
+        {
+          "Id": "15ae228101424b8baa3c08ec99f1bbc6",
+          "Name": "",
+          "Description": "Node input",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "a614d91e352441949d5f36be8994aadd",
+          "Name": "",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualize the output of node."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "6f8e11275f8447bf8cc579a7b3611f5c",
+      "End": "ca30602a5dae493e893f1149f6da1a21",
+      "Id": "2f16f87a0c264547b3994be88dd8845c"
+    },
+    {
+      "Start": "a6894b3510344beeb2ca65517470e583",
+      "End": "f686cb00068b4feda198620001e92c31",
+      "Id": "b24842d0f2fa42ad932e78673ed784fa"
+    },
+    {
+      "Start": "6b72ff23753845bebda6c1753e286358",
+      "End": "15ae228101424b8baa3c08ec99f1bbc6",
+      "Id": "0f6f9a77aad34c24870c2eaeb82b12a6"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.5.1.7586",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "ShowGeometry": true,
+        "Name": "01 - Selecionar CSV da Rede",
+        "Id": "2fd29f4df3cb43c5b21288fb435f8481",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 0.0,
+        "Y": 0.0
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "02 - Nome do Point Group da Rede",
+        "Id": "38ac66b28c8e4e26a4305bf38e1bc795",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 0.0,
+        "Y": 260.0
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "03 - Gerar Textos das BL's (Civil 3D)",
+        "Id": "5e2cfe4512b74fa6a4be38e6a5dfa01d",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 420.0,
+        "Y": 100.0
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "04 - Watch (relatorio)",
+        "Id": "e28ce25eb2c649e9aeba1e0ae2e05a8b",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "X": 980.0,
+        "Y": 100.0
+      }
+    ],
+    "Annotations": [],
+    "X": 1.0,
+    "Y": -2.0,
+    "Zoom": 1.0
+  }
+}
