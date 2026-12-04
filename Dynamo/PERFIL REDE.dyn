@@ -1,0 +1,358 @@
+{
+  "Uuid": "d657a3d7-5b35-49df-9a6f-f24978f40b24",
+  "IsCustomNode": false,
+  "Description": "Autocontido: CS/Start recebe saida alta, CC/End recebe chegada baixa, atualiza fundo/SumpElevation dos PVs, sem ConnectToStructure.",
+  "Name": "Set Pipe Start End Inverts From CSV V13 CS-SAIDA CC-CHEGADA",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "b03a1eab3d944dbf9df2d58f13a9ef01",
+      "Name": "1. Caminho completo do CSV",
+      "Type": "string",
+      "Value": "C:\\Users\\Usuario\\Documents\\Codex\\2026-04-27\\codex-ontem-eu-pedi-vc-para\\PIPE-NS-QA-214_REDE 09_v-b_R00.CSV",
+      "Description": "Creates a string."
+    },
+    {
+      "Id": "aef6fb099a6e44dfbbef815142286e80",
+      "Name": "2. Nome exato da rede no Civil 3D",
+      "Type": "string",
+      "Value": "REDE 01",
+      "Description": "Creates a string."
+    },
+    {
+      "Id": "e4668156a27346c7989b379b3f50753b",
+      "Name": "3. Prefixo usado nos nomes dos PVs",
+      "Type": "string",
+      "Value": "PV",
+      "Description": "Creates a string."
+    },
+    {
+      "Id": "a9cf498566e4453d84f31ebc56ff887b",
+      "Name": "4. Zeros no nome dos PVs",
+      "Type": "number",
+      "Value": "3.000",
+      "NumberType": "Double",
+      "Description": "Creates a number."
+    }
+  ],
+  "Outputs": [
+    {
+      "Id": "cf9cae79c1ef43ce8e06e037ee9f5ff9",
+      "Name": "6. Atualiza cotas Start/End das pipes",
+      "Type": "unknown",
+      "InitialValue": "",
+      "Description": "Runs an embedded IronPython script."
+    }
+  ],
+  "Nodes": [
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "C:\\Users\\Usuario\\Documents\\Codex\\2026-04-27\\codex-ontem-eu-pedi-vc-para\\PIPE-NS-QA-214_REDE 09_v-b_R00.CSV",
+      "Id": "b03a1eab3d944dbf9df2d58f13a9ef01",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "bd834548261445e98400bbef1b587447",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "REDE 01",
+      "Id": "aef6fb099a6e44dfbbef815142286e80",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a7bddcf166384f1d96f5e7670b0b7c50",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "PV",
+      "Id": "e4668156a27346c7989b379b3f50753b",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "da6a4630a62c4cc7ad32822bd6f6b423",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NodeType": "NumberInputNode",
+      "NumberType": "Double",
+      "InputValue": 3.0,
+      "Id": "a9cf498566e4453d84f31ebc56ff887b",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c7b7f36018c34ca280fa5bc684d7fc04",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "NodeType": "PythonScriptNode",
+      "Code": "# -*- coding: utf-8 -*-\n# Dynamo Python node for Civil 3D\n# IN[0] = CSV path\n# IN[1] = network name filter, optional. Example: \"REDE 09\" or \"\" for all networks\n# IN[2] = PV prefix, optional. Example: \"PV\"\n# IN[3] = zero padding, optional. Example: 2 makes 1 -> PV 01\n#\n# CSV expected columns:\n# PV n; PV mont; PV juz; Greide (m); Nivel d'agua (m); saida; chegada no proximo PV\n#\n# OUT = report lines\n\nimport clr\nimport csv\nimport re\nimport unicodedata\nimport os\n\nclr.AddReference(\"System.Windows.Forms\")\nclr.AddReference(\"System.Drawing\")\n\nfrom System.Windows.Forms import (\n    Form,\n    Label,\n    TextBox,\n    Button,\n    DockStyle,\n    AnchorStyles,\n    ScrollBars,\n    FormStartPosition,\n    DialogResult\n)\n\nfrom System.Drawing import (\n    Point,\n    Size,\n    Font,\n    FontStyle,\n    Color\n)\n\ntry:\n    unicode\nexcept NameError:\n    unicode = str\n\nclr.AddReference(\"AcMgd\")\nclr.AddReference(\"AcDbMgd\")\nclr.AddReference(\"AeccDbMgd\")\n\nfrom Autodesk.AutoCAD.ApplicationServices import Application\nfrom Autodesk.AutoCAD.DatabaseServices import OpenMode\nfrom Autodesk.AutoCAD.Geometry import Point3d\nfrom Autodesk.Civil.ApplicationServices import CivilApplication\nfrom Autodesk.Civil.DatabaseServices import ConnectorPositionType, StructureControlSumpType\n\n\ndef strip_accents(value):\n    text = unicode(value) if not isinstance(value, unicode) else value\n    text = unicodedata.normalize(\"NFD\", text)\n    return \"\".join(ch for ch in text if unicodedata.category(ch) != \"Mn\")\n\n\ndef canon(value):\n    if value is None:\n        return \"\"\n    text = strip_accents(value).upper().strip()\n    return re.sub(r\"[^A-Z0-9]+\", \"\", text)\n\n\ndef cell(row, names):\n    row_keys = {}\n    for k in row.keys():\n        row_keys[canon(k)] = k\n    for name in names:\n        key = canon(name)\n        if key in row_keys:\n            return row[row_keys[key]]\n    return None\n\n\ndef parse_float(value):\n    if value is None:\n        return None\n    text = unicode(value).strip()\n    if text == \"\":\n        return None\n    text = text.replace(\".\", \"\").replace(\",\", \".\")\n    return float(text)\n\n\ndef aliases_for_pv(value, prefix, pad):\n    raw = unicode(value).strip()\n    raw_c = canon(raw)\n    aliases = set([raw_c])\n    if \"LAN\" in raw_c:\n        aliases.add(\"LANC\")\n        aliases.add(\"LANCAMENTO\")\n        aliases.add(\"LANCAMENTO\")\n        pref = canon(prefix or \"PV\")\n        aliases.add(pref + \"LANC\")\n        aliases.add(pref + \"LANCAMENTO\")\n\n    # Numeric PV from CSV: 1 -> 1, 01, PV1, PV01, PV 01, etc.\n    if re.match(r\"^\\d+$\", raw):\n        n = int(raw)\n        num = str(n)\n        pref = canon(prefix or \"PV\")\n        aliases.add(num)\n        aliases.add(pref + num)\n        for width in range(1, max(6, pad + 2)):\n            padded = str(n).zfill(width)\n            aliases.add(padded)\n            aliases.add(pref + padded)\n\n    # Text PV from CSV: LANC / LANÇ / BOCA, etc.\n    pref = canon(prefix or \"\")\n    if pref and raw_c.startswith(pref):\n        aliases.add(raw_c[len(pref):])\n    elif pref:\n        aliases.add(pref + raw_c)\n\n    return aliases\n\n\ndef get_pipe_inner_height(pipe):\n    values = []\n    for prop_name in [\"InnerHeight\", \"InnerDiameterOrWidth\", \"InnerDiameter\"]:\n        try:\n            value = float(getattr(pipe, prop_name))\n            if value > 0.0:\n                values.append(value)\n        except Exception:\n            pass\n    if values:\n        return values[0]\n    return 0.0\n\n\ndef set_pipe_inverts(pipe, start_invert, end_invert):\n    # Civil 3D Pipe.StartPoint/EndPoint store the pipe centerline points.\n    # The displayed invert is centerline Z minus half of the internal height.\n    inner_height = get_pipe_inner_height(pipe)\n    half_height = inner_height / 2.0\n\n    start_point = pipe.StartPoint\n    end_point = pipe.EndPoint\n\n    pipe.StartPoint = Point3d(start_point.X, start_point.Y, float(start_invert) + half_height)\n    pipe.EndPoint = Point3d(end_point.X, end_point.Y, float(end_invert) + half_height)\n\n    return half_height\n\n\ndef point_xy(obj):\n    for prop_name in [\"Position\", \"Location\"]:\n        try:\n            pt = getattr(obj, prop_name)\n            return float(pt.X), float(pt.Y)\n        except Exception:\n            pass\n    try:\n        pt = obj.BasePoint\n        return float(pt.X), float(pt.Y)\n    except Exception:\n        pass\n    return None\n\n\ndef distance_xy(a, b):\n    if a is None or b is None:\n        return None\n    dx = float(a[0]) - float(b[0])\n    dy = float(a[1]) - float(b[1])\n    return (dx * dx + dy * dy) ** 0.5\n\n\nCSV_CONTROLS_START_END = True\nRECONNECT_TO_STRUCTURES = False\nRECONNECT_AFTER_SET = False\nRESIZE_STRUCTURES = False\nADJUST_TO_INNER_WALL = False\nUPDATE_STRUCTURE_SUMPS = True\n\n\ndef reconnect_pipe(pipe, start_structure_id, end_structure_id):\n    # Reconnect explicitly because editing StartPoint/EndPoint can leave the\n    # pipe endpoint geometrically right but not attached to the PV connector.\n    pipe.ConnectToStructure(ConnectorPositionType.Start, start_structure_id, True)\n    pipe.ConnectToStructure(ConnectorPositionType.End, end_structure_id, True)\n\n\ndef resize_structure_by_connected_pipes(structure):\n    # Updates the structure sump/bottom from connected pipe depths when the\n    # Civil 3D version exposes this method.\n    try:\n        structure.ResizeByPipeDepths()\n        return True\n    except Exception:\n        return False\n\n\ndef set_structure_sump(structure, sump_elevation):\n    try:\n        structure.ControlSumpBy = StructureControlSumpType.ByElevation\n    except Exception:\n        pass\n    try:\n        structure.SumpElevation = float(sump_elevation)\n        return True, float(structure.SumpElevation)\n    except Exception as ex:\n        return False, str(ex)\n\n\ndef adjust_pipe_endpoints_to_inner_wall(pipe):\n    try:\n        from Autodesk.Civil.DatabaseServices import PipeEndLocation\n        pipe.AdjustEndpoint(ConnectorPositionType.Start, PipeEndLocation.StructureInnerWall, 0.0)\n        pipe.AdjustEndpoint(ConnectorPositionType.End, PipeEndLocation.StructureInnerWall, 0.0)\n        return True\n    except Exception:\n        return False\n\n\ndef is_null_id(object_id):\n    try:\n        return object_id.IsNull\n    except Exception:\n        return object_id is None\n\ndef show_report_window(report, report_path):\n    \"\"\"\n    Abre uma janela gráfica com o relatório da execução.\n    Compatível com Dynamo + IronPython/Windows Forms.\n    \"\"\"\n\n    # ---------------------------------------------------------\n    # Preparação do texto\n    # ---------------------------------------------------------\n\n    report_lines = [unicode(line) for line in report]\n    report_text = \"\\r\\n\".join(report_lines)\n\n    # Primeira linha contém o resumo\n    summary = report_lines[0] if report_lines else \"Execução concluída.\"\n\n    # ---------------------------------------------------------\n    # Form principal\n    # ---------------------------------------------------------\n\n    form = Form()\n    form.Text = \"Relatório da execução - Atualização de Pipes\"\n    form.StartPosition = FormStartPosition.CenterScreen\n    form.Size = Size(1000, 700)\n    form.MinimumSize = Size(700, 450)\n    form.BackColor = Color.White\n\n    # ---------------------------------------------------------\n    # Título\n    # ---------------------------------------------------------\n\n    title = Label()\n    title.Text = \"Relatório da execução\"\n    title.Location = Point(20, 15)\n    title.Size = Size(940, 35)\n    title.Font = Font(\"Segoe UI\", 16, FontStyle.Bold)\n    title.ForeColor = Color.FromArgb(40, 40, 40)\n    title.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right\n\n    form.Controls.Add(title)\n\n    # ---------------------------------------------------------\n    # Resumo\n    # ---------------------------------------------------------\n\n    summary_label = Label()\n    summary_label.Text = summary\n    summary_label.Location = Point(20, 55)\n    summary_label.Size = Size(940, 35)\n    summary_label.Font = Font(\"Segoe UI\", 10, FontStyle.Bold)\n    summary_label.ForeColor = Color.FromArgb(0, 90, 150)\n    summary_label.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right\n\n    form.Controls.Add(summary_label)\n\n    # ---------------------------------------------------------\n    # Caixa de relatório\n    # ---------------------------------------------------------\n\n    textbox = TextBox()\n    textbox.Multiline = True\n    textbox.ReadOnly = True\n    textbox.ScrollBars = ScrollBars.Both\n    textbox.WordWrap = False\n    textbox.Text = report_text\n\n    textbox.Location = Point(20, 100)\n    textbox.Size = Size(940, 500)\n\n    textbox.Font = Font(\"Consolas\", 10)\n\n    textbox.BackColor = Color.FromArgb(248, 248, 248)\n    textbox.ForeColor = Color.FromArgb(35, 35, 35)\n\n    textbox.Anchor = (\n        AnchorStyles.Top |\n        AnchorStyles.Bottom |\n        AnchorStyles.Left |\n        AnchorStyles.Right\n    )\n\n    form.Controls.Add(textbox)\n\n    # ---------------------------------------------------------\n    # Botão COPIAR\n    # ---------------------------------------------------------\n\n    copy_button = Button()\n    copy_button.Text = \"Copiar relatório\"\n    copy_button.Size = Size(140, 35)\n    copy_button.Location = Point(680, 615)\n\n    copy_button.Anchor = AnchorStyles.Bottom | AnchorStyles.Right\n\n    def copy_report(sender, args):\n        try:\n            from System.Windows.Forms import Clipboard\n            Clipboard.SetText(report_text)\n            copy_button.Text = \"Copiado!\"\n        except Exception:\n            copy_button.Text = \"Erro ao copiar\"\n\n    copy_button.Click += copy_report\n\n    form.Controls.Add(copy_button)\n\n    # ---------------------------------------------------------\n    # Botão FECHAR\n    # ---------------------------------------------------------\n\n    close_button = Button()\n    close_button.Text = \"Fechar\"\n    close_button.Size = Size(100, 35)\n    close_button.Location = Point(830, 615)\n\n    close_button.Anchor = AnchorStyles.Bottom | AnchorStyles.Right\n\n    def close_report(sender, args):\n        form.Close()\n\n    close_button.Click += close_report\n\n    form.Controls.Add(close_button)\n\n    # ---------------------------------------------------------\n    # Informação do arquivo TXT\n    # ---------------------------------------------------------\n\n    file_label = Label()\n    file_label.Text = \"Relatório TXT: \" + unicode(report_path)\n    file_label.Location = Point(20, 615)\n    file_label.Size = Size(630, 35)\n\n    file_label.Font = Font(\"Segoe UI\", 8)\n    file_label.ForeColor = Color.Gray\n\n    file_label.Anchor = (\n        AnchorStyles.Bottom |\n        AnchorStyles.Left |\n        AnchorStyles.Right\n    )\n\n    form.Controls.Add(file_label)\n\n    # ---------------------------------------------------------\n    # Abrir janela\n    # ---------------------------------------------------------\n\n    form.ShowDialog()\n\n     \n\n\ncsv_path = IN[0]\n\n# Converte o File Path do Dynamo para uma string de caminho\ntry:\n    csv_path = csv_path.AbsolutePath\nexcept Exception:\n    csv_path = unicode(csv_path)\n\n# =========================================================\n# ENTRADAS DO DYNAMO\n# =========================================================\n\ncsv_path = IN[0]\n\n# O nó File Path do Dynamo pode retornar um objeto\n# em vez de uma string. Tentamos obter o caminho absoluto.\n\ntry:\n    csv_path = csv_path.AbsolutePath\nexcept Exception:\n    try:\n        csv_path = csv_path.Path\n    except Exception:\n        csv_path = unicode(csv_path)\n\ncsv_path = unicode(csv_path)\n\nnetwork_name = IN[1] if len(IN) > 1 and IN[1] else \"\"\npv_prefix = IN[2] if len(IN) > 2 and IN[2] else \"PV\"\npad = int(IN[3]) if len(IN) > 3 and IN[3] else 2\n\nreport = []\n\nreport_path = (\n    os.path.splitext(csv_path)[0]\n    + \"_set_pipe_inverts_report.txt\"\n)\n\npv_prefix = IN[2] if len(IN) > 2 and IN[2] else \"PV\"\npad = int(IN[3]) if len(IN) > 3 and IN[3] else 2\n\nreport = []\nreport_path = csv_path + \"_set_pipe_inverts_report.txt\"\n\n# Read CSV. This file has intro/title rows before the real header.\nrows = []\nwith open(csv_path, \"rb\") as f:\n    lines = f.readlines()\n\nheader_index = None\nfor i, line in enumerate(lines):\n    decoded = line.decode(\"mbcs\", \"ignore\")\n    if \"PV\" in decoded and (\"saida\" in canon(decoded) or \"SAIDA\" in canon(decoded)):\n        header_index = i\n        break\n\nif header_index is None:\n    raise Exception(\"CSV header not found. Expected a row with PV and saida columns.\")\n\ncsv_text = [line.decode(\"mbcs\", \"ignore\") for line in lines[header_index:]]\nreader = csv.DictReader(csv_text, delimiter=\";\")\nfor r in reader:\n    pv_ini = cell(r, [\"PV n\", \"PV no\", \"PV numero\", \"PV nï¿½\", \"PV n�\", \"PV nº\"])\n    pv_jus = cell(r, [\"PV juz\", \"PV jus\"])\n    saida = cell(r, [\"saida\", \"saída\"])\n    chegada = cell(r, [\"chegada no proximo PV\", \"chegada no próximo PV\"])\n\n    if pv_ini is None or pv_jus is None:\n        continue\n    if unicode(pv_ini).strip() == \"\" or unicode(pv_jus).strip() == \"\":\n        continue\n\n    rows.append({\n        \"pv_ini\": unicode(pv_ini).strip(),\n        \"pv_jus\": unicode(pv_jus).strip(),\n        \"saida\": parse_float(saida),\n        \"chegada\": parse_float(chegada)\n    })\n\ndoc = Application.DocumentManager.MdiActiveDocument\ndb = doc.Database\ncivdoc = CivilApplication.ActiveDocument\n\nupdated = 0\nnot_found = 0\nmatched_networks = 0\nseen_networks = []\nstructure_sump_targets = {}\n\nwith doc.LockDocument():\n    tr = db.TransactionManager.StartTransaction()\n    try:\n        network_ids = list(civdoc.GetPipeNetworkIds())\n\n        for network_id in network_ids:\n            network = tr.GetObject(network_id, OpenMode.ForRead)\n            seen_networks.append(network.Name)\n            if network_name and canon(network_name) not in canon(network.Name) and canon(network.Name) not in canon(network_name):\n                continue\n            matched_networks += 1\n\n            # Build structure lookup for this network.\n            structure_by_alias = {}\n            structure_xy_by_alias = {}\n            for sid in network.GetStructureIds():\n                st = tr.GetObject(sid, OpenMode.ForRead)\n                st_xy = point_xy(st)\n                for st_alias in aliases_for_pv(st.Name, pv_prefix, pad):\n                    structure_by_alias[st_alias] = st.ObjectId\n                    structure_xy_by_alias[st_alias] = st_xy\n\n            # Build pipe lookup by connected structure pair. Also keep all alias\n            # combinations, because the CSV may use 1 while Civil uses PV 01.\n            pipes_by_pair = {}\n            for pid in network.GetPipeIds():\n                pipe = tr.GetObject(pid, OpenMode.ForRead)\n                if is_null_id(pipe.StartStructureId) or is_null_id(pipe.EndStructureId):\n                    report.append(\"AVISO rede {0}: pipe ignorada porque nao tem Start/End Structure valido\".format(network.Name))\n                    continue\n                s1 = tr.GetObject(pipe.StartStructureId, OpenMode.ForRead)\n                s2 = tr.GetObject(pipe.EndStructureId, OpenMode.ForRead)\n                for a1 in aliases_for_pv(s1.Name, pv_prefix, pad):\n                    for a2 in aliases_for_pv(s2.Name, pv_prefix, pad):\n                        key = frozenset([a1, a2])\n                        pipes_by_pair[key] = pid\n\n            for row in rows:\n                ini_aliases = aliases_for_pv(row[\"pv_ini\"], pv_prefix, pad)\n                jus_aliases = aliases_for_pv(row[\"pv_jus\"], pv_prefix, pad)\n\n                ini_id = None\n                jus_id = None\n                ini_name = None\n                jus_name = None\n\n                for a in ini_aliases:\n                    if a in structure_by_alias:\n                        ini_id = structure_by_alias[a]\n                        ini_name = a\n                        break\n\n                for a in jus_aliases:\n                    if a in structure_by_alias:\n                        jus_id = structure_by_alias[a]\n                        jus_name = a\n                        break\n\n                if ini_id is None or jus_id is None:\n                    not_found += 1\n                    report.append(\"ERRO estrutura nao encontrada: {0} -> {1}\".format(row[\"pv_ini\"], row[\"pv_jus\"]))\n                    continue\n\n                pid = None\n                found_by = \"conexao\"\n                for a_ini in ini_aliases:\n                    for a_jus in jus_aliases:\n                        pair_key = frozenset([a_ini, a_jus])\n                        if pair_key in pipes_by_pair:\n                            pid = pipes_by_pair[pair_key]\n                            break\n                    if pid is not None:\n                        break\n                if pid is None:\n                    not_found += 1\n                    report.append(\"ERRO pipe nao encontrada: {0} -> {1}\".format(row[\"pv_ini\"], row[\"pv_jus\"]))\n                    continue\n\n                pipe = tr.GetObject(pid, OpenMode.ForWrite)\n                start_name = None\n                if not is_null_id(pipe.StartStructureId):\n                    start_st = tr.GetObject(pipe.StartStructureId, OpenMode.ForRead)\n                    start_name = canon(start_st.Name)\n\n                if CSV_CONTROLS_START_END:\n                    start_inv = row[\"saida\"]\n                    end_inv = row[\"chegada\"]\n                    target_start_id = ini_id\n                    target_end_id = jus_id\n                    pv_ini_inv = row[\"saida\"]\n                    pv_jus_inv = row[\"chegada\"]\n                    pipe_orientation = \"csv_start_saida_end_chegada\"\n                elif start_name == ini_name:\n                    start_inv = row[\"saida\"]\n                    end_inv = row[\"chegada\"]\n                    target_start_id = ini_id\n                    target_end_id = jus_id\n                    pv_ini_inv = row[\"saida\"]\n                    pv_jus_inv = row[\"chegada\"]\n                    pipe_orientation = \"normal\"\n                else:\n                    start_inv = row[\"chegada\"]\n                    end_inv = row[\"saida\"]\n                    target_start_id = jus_id\n                    target_end_id = ini_id\n                    pv_ini_inv = row[\"saida\"]\n                    pv_jus_inv = row[\"chegada\"]\n                    pipe_orientation = \"reversa_no_civil\"\n\n                try:\n                    reconnected = False\n                    adjusted = False\n                    start_resized = False\n                    end_resized = False\n                    if RECONNECT_TO_STRUCTURES:\n                        reconnect_pipe(pipe, target_start_id, target_end_id)\n                        reconnected = True\n                    if ADJUST_TO_INNER_WALL:\n                        adjusted = adjust_pipe_endpoints_to_inner_wall(pipe)\n                    half_height = set_pipe_inverts(pipe, start_inv, end_inv)\n                    if RECONNECT_TO_STRUCTURES and RECONNECT_AFTER_SET:\n                        reconnect_pipe(pipe, target_start_id, target_end_id)\n                        reconnected = True\n                    if RESIZE_STRUCTURES:\n                        start_structure = tr.GetObject(target_start_id, OpenMode.ForWrite)\n                        end_structure = tr.GetObject(target_end_id, OpenMode.ForWrite)\n                        start_resized = resize_structure_by_connected_pipes(start_structure)\n                        end_resized = resize_structure_by_connected_pipes(end_structure)\n                    for sid, pv_label, inv in [(ini_id, row[\"pv_ini\"], pv_ini_inv), (jus_id, row[\"pv_jus\"], pv_jus_inv)]:\n                        key = sid.Handle.ToString()\n                        if key not in structure_sump_targets or inv < structure_sump_targets[key][\"invert\"]:\n                            structure_sump_targets[key] = {\n                                \"id\": sid,\n                                \"name\": unicode(pv_label),\n                                \"invert\": inv\n                            }\n                    updated += 1\n                    report.append(\"OK rede {0} | PV {1}={2:.3f}, PV {3}={4:.3f}, StartInvert={5:.3f}, EndInvert={6:.3f}, orientacao={7}, soma_eixo={8:.3f}, busca={9}\".format(\n                        network.Name, row[\"pv_ini\"], pv_ini_inv, row[\"pv_jus\"], pv_jus_inv, start_inv, end_inv, pipe_orientation, half_height, found_by))\n                except Exception as ex:\n                    not_found += 1\n                    report.append(\"ERRO ao gravar pipe {0} -> {1}: {2}\".format(\n                        row[\"pv_ini\"], row[\"pv_jus\"], str(ex)))\n\n        if UPDATE_STRUCTURE_SUMPS:\n            sump_ok = 0\n            sump_errors = 0\n            for item in structure_sump_targets.values():\n                try:\n                    structure = tr.GetObject(item[\"id\"], OpenMode.ForWrite)\n                    ok, actual_or_error = set_structure_sump(structure, item[\"invert\"])\n                    if ok:\n                        sump_ok += 1\n                        report.append(\"OK fundo PV {0}: SumpElevation={1:.3f}\".format(item[\"name\"], actual_or_error))\n                    else:\n                        sump_errors += 1\n                        report.append(\"ERRO fundo PV {0}: {1}\".format(item[\"name\"], actual_or_error))\n                except Exception as ex:\n                    sump_errors += 1\n                    report.append(\"ERRO fundo PV {0}: {1}\".format(item[\"name\"], str(ex)))\n            report.append(\"Fundos de PV atualizados: {0} | erros: {1}\".format(sump_ok, sump_errors))\n\n        if matched_networks == 0:\n            report.append(\"ERRO nenhuma rede bateu com '{0}'. Redes encontradas: {1}\".format(\n                network_name, \", \".join([unicode(n) for n in seen_networks])))\n        tr.Commit()\n    except Exception as ex:\n        tr.Abort()\n        report.append(\"FALHA: \" + str(ex))\n    finally:\n        tr.Dispose()\n\nreport.insert(0, \"Atualizadas: {0} | Nao encontradas/erros: {1} | Redes processadas: {2}\".format(updated, not_found, matched_networks))\ntry:\n    with open(report_path, \"w\") as stream:\n        stream.write(\"\\n\".join([unicode(line) for line in report]))\nexcept Exception as ex:\n    report.append(\"Aviso: nao consegui gravar relatorio TXT: \" + str(ex))\n\nreport.append(\"Relatorio TXT: \" + report_path)\n\n# =========================================================\n# JANELA DE RELATÓRIO\n# =========================================================\n\ntry:\n    show_report_window(report, report_path)\nexcept Exception as ex:\n    report.append(\n        \"Aviso: nao foi possivel abrir a janela de relatorio: \"\n        + str(ex)\n    )\n\nOUT = report\n\n",
+      "VariableInputPorts": true,
+      "Id": "cf9cae79c1ef43ce8e06e037ee9f5ff9",
+      "Inputs": [
+        {
+          "Id": "fa4d011f13b34c739cc33aa84f01ff10",
+          "Name": "IN[0]",
+          "Description": "1. Caminho completo do CSV",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "bc5cb022b67342ff99096a7bb3b1f51c",
+          "Name": "IN[1]",
+          "Description": "2. Nome exato da rede no Civil 3D",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "de55b9283dc84c6f88361f7e514716fe",
+          "Name": "IN[2]",
+          "Description": "3. Prefixo usado nos nomes dos PVs",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fb0eb4d4ae334debb941209cddc74f71",
+          "Name": "IN[3]",
+          "Description": "4. Zeros no nome dos PVs",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "f9ad83176f434d429928e4b97fa4e516",
+          "Name": "OUT",
+          "Description": "Resultado da execucao",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded IronPython script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "NodeType": "ExtensionNode",
+      "Id": "c3c881ec3bf440d296dcd32f3d4e9ccf",
+      "Inputs": [
+        {
+          "Id": "c3814ba2705c40e39e8708864b5eab13",
+          "Name": "input",
+          "Description": "Input",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [],
+      "Replication": "Disabled",
+      "Description": "Visualize the output of node."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.Filename, CoreNodeModels",
+      "HintPath": "Q:\\QA-214_2026 (Garavelo Sul_Hidro)\\5.2.P.DRE\\NS\\Auxiliares\\REDE DYN\\Perfil\\(PERFIL)NS-QA-214_REDE 01_v-b_R00.CSV",
+      "InputValue": "..\\..\\..\\..\\..\\QA-214_2026 (Garavelo Sul_Hidro)\\5.2.P.DRE\\NS\\Auxiliares\\REDE DYN\\Perfil\\(PERFIL)NS-QA-214_REDE 01_v-b_R00.CSV",
+      "NodeType": "ExtensionNode",
+      "Id": "4b883827283a4afc8ebf252a00d51c84",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "4b59421f4ac64e13a15dff333e4215dd",
+          "Name": "",
+          "Description": "Filename",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows you to select a file on the system to get its filename"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "a7bddcf166384f1d96f5e7670b0b7c50",
+      "End": "bc5cb022b67342ff99096a7bb3b1f51c",
+      "Id": "a8bd99ac49b245a5bff9a083107422da"
+    },
+    {
+      "Start": "da6a4630a62c4cc7ad32822bd6f6b423",
+      "End": "de55b9283dc84c6f88361f7e514716fe",
+      "Id": "ec697819419b4a9787310f87121f84fc"
+    },
+    {
+      "Start": "c7b7f36018c34ca280fa5bc684d7fc04",
+      "End": "fb0eb4d4ae334debb941209cddc74f71",
+      "Id": "bfc4e84af0c747a68a2d7bfb332922dd"
+    },
+    {
+      "Start": "f9ad83176f434d429928e4b97fa4e516",
+      "End": "c3814ba2705c40e39e8708864b5eab13",
+      "Id": "efab9c432066401ba27b41db65ab8d2d"
+    },
+    {
+      "Start": "4b59421f4ac64e13a15dff333e4215dd",
+      "End": "fa4d011f13b34c739cc33aa84f01ff10",
+      "Id": "a92fc3d7207048f0aa3b51e50871e6dc"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.5.1.7586",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "ShowGeometry": true,
+        "Name": "1. Caminho completo do CSV",
+        "Id": "b03a1eab3d944dbf9df2d58f13a9ef01",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1258.568231394893,
+        "Y": 647.403609167516
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "2. Nome exato da rede no Civil 3D",
+        "Id": "aef6fb099a6e44dfbbef815142286e80",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 40.0,
+        "Y": 140.0
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "3. Prefixo usado nos nomes dos PVs",
+        "Id": "e4668156a27346c7989b379b3f50753b",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 40.0,
+        "Y": 240.0
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "4. Zeros no nome dos PVs",
+        "Id": "a9cf498566e4453d84f31ebc56ff887b",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 40.0,
+        "Y": 340.0
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "6. Atualiza cotas Start/End das pipes",
+        "Id": "cf9cae79c1ef43ce8e06e037ee9f5ff9",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "X": 521.17647058823513,
+        "Y": 190.0
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Relatorio da execucao",
+        "Id": "c3c881ec3bf440d296dcd32f3d4e9ccf",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 791.1853026997685,
+        "Y": 192.13518796566132
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "1. Selecione arquivo CSV",
+        "Id": "4b883827283a4afc8ebf252a00d51c84",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 40.236217323270068,
+        "Y": 48.494991526190574
+      }
+    ],
+    "Annotations": [],
+    "X": 186.65498224350475,
+    "Y": 192.12208024045623,
+    "Zoom": 1.0635432359142263
+  }
+}
