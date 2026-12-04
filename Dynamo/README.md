@@ -14,6 +14,7 @@ Grafos Dynamo associados a fluxos de trabalho do AutoCAD Civil 3D.
 | [`DUP_FAIXA.dyn`](./Faixa%20de%20Dominio/DUP_FAIXA.dyn) | `Grafo Dynamo` | COGO Points numerados (`Ponto N`) nos vértices dos alinhamentos da faixa de domínio, com labels perpendiculares. [Guia](./Faixa%20de%20Dominio/GUIA_DUP_FAIXA.md) |
 | [`QAFAIXA.dll`](./Faixa%20de%20Dominio/QAFAIXA.dll) | `NETLOAD` → `QAFAIXA` | Memorial descritivo do perímetro da faixa de domínio (RTF/.doc) a partir de vários alinhamentos. [Guia](./Faixa%20de%20Dominio/GUIA_QAFAIXA.md) |
 | [`Textos_BL.dyn`](./Textos_BL.dyn) | `Grafo Dynamo` — CSV e nome do Point Group | Criação de MTEXTs de bocas de lobo com dados da nota de serviço de drenagem e conferência de cotas dos COGO Points. |
+| [`PERFIL REDE.dyn`](./PERFIL%20REDE.dyn) | `Grafo Dynamo` — CSV, rede, prefixo e preenchimento numérico | Atualização das cotas de fundo de tubos e PVs de redes de drenagem, com relatório TXT e janela gráfica. |
 
 ## Documentação das rotinas
 
@@ -143,5 +144,28 @@ Grafos Dynamo associados a fluxos de trabalho do AutoCAD Civil 3D.
 **Status:** arquivo original incluído; estrutura JSON e código inspecionados, sem teste de execução no Civil 3D.
 
 **Limitações e cuidados:** o arquivo vem com `CREATE_ENTITIES = True`; novas execuções podem duplicar MTEXTs. A associação é sequencial, não por identificador espacial ou código da BL. Divergências de cota acima de 0,05 m apenas geram avisos, sem impedir a criação; quando as quantidades diferem, somente os primeiros pares até a menor quantidade são processados. Confira as unidades, os deslocamentos dos textos e a correspondência de cada ponto antes de usar em produção. O grafo contém caminho relativo e nome de grupo de exemplo, que devem ser substituídos.
+
+[↑ Voltar ao índice](#índice-de-rotinas)
+
+---
+
+### 7. PERFIL REDE.dyn
+
+**Arquivo:** [`PERFIL REDE.dyn`](./PERFIL%20REDE.dyn)  
+**Comando / entrada:** grafo Dynamo com nó Python e quatro entradas configuráveis.
+
+**Objetivo:** atualizar as cotas de fundo dos tubos e das estruturas (PVs) de redes de drenagem existentes no Civil 3D a partir de um cadastro CSV.
+
+**Funcionamento:** lê CSV separado por ponto e vírgula, identifica as colunas de PV inicial, PV de jusante, saída e chegada no próximo PV. Normaliza nomes e códigos de estruturas, procura tubos pelos pares de estruturas conectadas e altera as coordenadas Z de suas extremidades, somando metade da altura interna à cota de fundo informada. Atualiza o fundo dos PVs pela menor cota associada aos tubos processados. Gera relatório de sucessos, erros e redes processadas em TXT e janela Windows Forms.
+
+**Entradas:** `IN[0]` caminho do CSV; `IN[1]` filtro de nome da rede (vazio para todas); `IN[2]` prefixo dos PVs (padrão PV); `IN[3]` quantidade de dígitos para preenchimento com zeros. O CSV deve conter cabeçalhos reconhecíveis para `PV n`, `PV juz`, `saida` e `chegada no proximo PV`, com números no formato brasileiro. 
+
+**Como utilizar:** abra uma cópia do DWG com Pipe Networks existentes; carregue o grafo no Dynamo; substitua os caminhos de exemplo e confira a entrada efetivamente conectada ao nó Python, o nome da rede, o prefixo e os dígitos dos PVs. Execute manualmente e confira as cotas de fundo, declividades, conexões e relatório gerado ao lado do CSV (`_set_pipe_inverts_report.txt`).
+
+**Requisitos e dependências:** Civil 3D para Windows, Dynamo (arquivo salvo na versão 2.5.1), ambiente Python compatível com IronPython e APIs .NET `AcMgd`, `AcDbMgd`, `AeccDbMgd`, `System.Windows.Forms` e `System.Drawing`. Requer redes, tubos e estruturas previamente existentes e conectados.
+
+**Status:** arquivo original incluído, JSON inspecionado; execução no Civil 3D não validada nesta revisão.
+
+**Limitações e cuidados:** modifica diretamente o DWG. Por padrão, `CSV_CONTROLS_START_END = True` e `UPDATE_STRUCTURE_SUMPS = True`, enquanto reconexão, redimensionamento e ajuste à parede interna estão desabilitados. Confira se o sentido Start/End dos tubos corresponde ao CSV, pois tubos invertidos podem receber cotas trocadas. Pares de estruturas com mais de um tubo podem gerar associação ambígua. O filtro de rede admite correspondência parcial. A rotina pode registrar erros individuais e ainda confirmar outras alterações; revise todo o relatório. Não substitui a verificação hidráulica e geométrica da rede. O arquivo mantém caminhos e nomes de exemplo do projeto de origem.
 
 [↑ Voltar ao índice](#índice-de-rotinas)
