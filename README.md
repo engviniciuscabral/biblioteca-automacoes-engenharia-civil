@@ -17,7 +17,7 @@ O [plano de evolução da biblioteca](./PLANEJAMENTO_PROJETO.md) reúne um templ
 
 | Categoria | Tecnologias | Rotinas | Documentação |
 |---|---|---:|---|
-| **Dynamo** | Dynamo / Civil 3D / .NET | 6 | [Ver catálogo](./Dynamo/README.md) |
+| **Dynamo** | Dynamo / Civil 3D / .NET | 7 | [Ver catálogo](./Dynamo/README.md) |
 | **Lisps** | AutoLISP / AutoCAD / Civil 3D | 15 | [Ver catálogo](./Lisps/README.md) |
 | **QGIS** | PyQGIS / QGIS | 1 | [Ver catálogo](./QGIS/README.md) |
 | **Python** | Python / Tkinter / NumPy / Matplotlib | 1 | [Ver catálogo](./Python/README.md) |
@@ -35,6 +35,7 @@ O [plano de evolução da biblioteca](./PLANEJAMENTO_PROJETO.md) reúne um templ
 | [`DUP_FAIXA.dyn`](./Dynamo/Faixa%20de%20Dominio/DUP_FAIXA.dyn) | COGO Points `Ponto N` nos vértices dos alinhamentos da faixa de domínio; [guia passo a passo](./Dynamo/Faixa%20de%20Dominio/GUIA_DUP_FAIXA.md). |
 | [`QAFAIXA.dll`](./Dynamo/Faixa%20de%20Dominio/QAFAIXA.dll) | Plugin .NET (`NETLOAD` → `QAFAIXA`): memorial descritivo do perímetro da faixa de domínio; requer [`QAMemorial.dll`](./Dynamo/Faixa%20de%20Dominio/QAMemorial.dll), incluída na mesma pasta; [guia passo a passo](./Dynamo/Faixa%20de%20Dominio/GUIA_QAFAIXA.md). |
 | [`Textos_BL.dyn`](./Dynamo/Textos_BL.dyn) | Geração de notas de serviço de bocas de lobo em MTEXT a partir de CSV e COGO Points de uma rede. |
+| [`PERFIL REDE.dyn`](./Dynamo/PERFIL%20REDE.dyn) | Atualização de cotas de fundo de tubos e PVs de redes de drenagem a partir de CSV, com relatório de execução. |
 
 ### [Lisps](./Lisps/README.md)
 
